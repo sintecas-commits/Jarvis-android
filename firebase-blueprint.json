@@ -1,0 +1,182 @@
+{
+  "entities": {
+    "JarvisMessage": {
+      "title": "JarvisMessage",
+      "description": "A single conversational turn between the user and Jarvis",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated user UID"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"],
+          "description": "Sender role"
+        },
+        "text": {
+          "type": "string",
+          "description": "Message text content"
+        },
+        "actionTag": {
+          "type": "string",
+          "description": "Optional executed action badge identifier"
+        },
+        "actionDetail": {
+          "type": "string",
+          "description": "Optional summary of autonomous action executed"
+        },
+        "hasAttachment": {
+          "type": "boolean",
+          "description": "Whether an image attachment accompanied the prompt"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["userId", "role", "text", "hasAttachment", "createdAt", "updatedAt"]
+    },
+    "JarvisTask": {
+      "title": "JarvisTask",
+      "description": "Personal directive or reminder managed by Jarvis",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated user UID"
+        },
+        "title": {
+          "type": "string",
+          "description": "Directive title"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional directive context"
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["LOW", "NORMAL", "CRITICAL"],
+          "description": "Directive priority level"
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Completion state"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["userId", "title", "priority", "completed", "createdAt", "updatedAt"]
+    },
+    "JarvisMemory": {
+      "title": "JarvisMemory",
+      "description": "Persistent personal fact or preference injected into Jarvis context",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated user UID"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["PREFERENCE", "PROJECT", "SYSTEM", "PERSONAL"],
+          "description": "Memory category"
+        },
+        "content": {
+          "type": "string",
+          "description": "Fact or preference remembered by Jarvis"
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether this memory is prioritized in prompt context"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["userId", "category", "content", "pinned", "createdAt", "updatedAt"]
+    },
+    "JarvisRoutine": {
+      "title": "JarvisRoutine",
+      "description": "Multi-step personal workflow routine",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated user UID"
+        },
+        "name": {
+          "type": "string",
+          "description": "Routine display name"
+        },
+        "triggerPhrase": {
+          "type": "string",
+          "description": "Voice or quick trigger phrase"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["BRIEFING", "SECURITY", "FOCUS", "CUSTOM"],
+          "description": "Routine category"
+        },
+        "steps": {
+          "type": "array",
+          "description": "Ordered list of workflow instructions"
+        },
+        "runCount": {
+          "type": "integer",
+          "description": "Number of executions"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["userId", "name", "triggerPhrase", "category", "steps", "runCount", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/JarvisMessage" },
+      "description": "User-isolated conversation history with Jarvis"
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/JarvisTask" },
+      "description": "User-isolated directives and reminders"
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/JarvisMemory" },
+      "description": "User-isolated persistent personal context memories"
+    },
+    "/users/{userId}/routines/{routineId}": {
+      "schema": { "$ref": "#/entities/JarvisRoutine" },
+      "description": "User-isolated multi-step assistant workflows"
+    }
+  }
+}

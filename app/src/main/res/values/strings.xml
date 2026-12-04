@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">Jarvis</string>
+    <string name="jarvis_subtitle">PERSONAL AUTONOMOUS AGENT</string>
+    <string name="auth_headline">J.A.R.V.I.S. CORE</string>
+    <string name="auth_subhead">Sign in with your Google account to sync personal memory, directives, routines, and encrypted command history.</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="tab_core">Core</string>
+    <string name="tab_memory">Memory</string>
+    <string name="tab_routines">Routines</string>
+    <string name="tab_audit">Audit</string>
+    <string name="prompt_placeholder">Issue a command or ask Jarvis…</string>
+    <string name="voice_listen">Tap mic to speak</string>
+    <string name="voice_listening">Listening… speak now</string>
+    <string name="mic_permission_denied">Microphone permission is required for voice commands.</string>
+    <string name="empty_chat_title">All systems online</string>
+    <string name="empty_chat_body">Speak or type a command, attach a screenshot for visual inspection, or run a routine below.</string>
+    <string name="settings_title">Core Settings</string>
+    <string name="cd_jarvis_core">Jarvis neural core</string>
+    <string name="cd_mic_button">Voice command microphone</string>
+    <string name="cd_send_button">Send command</string>
+    <string name="cd_attach_image">Attach image for analysis</string>
+    <string name="cd_clear_attachment">Remove attached image</string>
+    <string name="cd_settings">Open settings</string>
+    <string name="cd_voice_stop">Stop speaking</string>
+</resources>

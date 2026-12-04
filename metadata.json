@@ -1,0 +1,6 @@
+{
+  "name": "Jarvis",
+  "description": "Personal voice-first AI agent with multimodal command execution, persistent memory, routines, and device & network diagnostics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
